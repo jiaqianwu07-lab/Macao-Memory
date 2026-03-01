@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories of Macau</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ─── DESIGN TOKENS ─── */
+:root {
+  --tile-blue:    #1a3a5c;
+  --tile-cobalt:  #1e4d8c;
+  --tile-mid:     #2e6aa8;
+  --tile-light:   #4a90c4;
+  --tile-pale:    #a8c8e0;
+  --white-wall:   #f7f2eb;
+  --off-white:    #ede6d6;
+  --lime-wash:    #e8dfc8;
+  --pt-green:     #2d6a4f;
+  --pt-red:       #c0392b;
+  --gold:         #b5892a;
+  --ink:          #1a1a2e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--white-wall);
+  color: var(--ink);
+  font-family: 'Crimson Pro', Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* ─── AZULEJO TILE PATTERN (SVG inline) ─── */
+.tile-bg {
+  background-color: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231a3a5c'/%3E%3C!-- outer frame --%3E%3Crect x='2' y='2' width='76' height='76' fill='none' stroke='%234a90c4' stroke-width='1.2' opacity='0.5'/%3E%3Crect x='5' y='5' width='70' height='70' fill='none' stroke='%234a90c4' stroke-width='0.6' opacity='0.35'/%3E%3C!-- cross dividers --%3E%3Cline x1='40' y1='2' x2='40' y2='78' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Cline x1='2' y1='40' x2='78' y2='40' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3C!-- corner rosettes --%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%234a90c4' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%234a90c4' opacity='0.5'/%3E%3C!-- petal motif --%3E%3Cellipse cx='40' cy='26' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='40' cy='54' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='26' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='54' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3C!-- corner diamonds --%3E%3Cpolygon points='2,2 10,2 2,10' fill='%234a90c4' opacity='0.2'/%3E%3Cpolygon points='78,2 70,2 78,10' fill='%234a90c4' opacity='0.2'/%3E%3Cpolygon points='2,78 10,78 2,70' fill='%234a90c4' opacity='0.2'/%3E%3Cpolygon points='78,78 70,78 78,70' fill='%234a90c4' opacity='0.2'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Tile panel left third */
+.hero-tile-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-tile-panel::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 42%;
+  background-color: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231a3a5c'/%3E%3Crect x='2' y='2' width='76' height='76' fill='none' stroke='%234a90c4' stroke-width='1.2' opacity='0.5'/%3E%3Crect x='5' y='5' width='70' height='70' fill='none' stroke='%234a90c4' stroke-width='0.6' opacity='0.35'/%3E%3Cline x1='40' y1='2' x2='40' y2='78' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Cline x1='2' y1='40' x2='78' y2='40' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%234a90c4' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%234a90c4' opacity='0.5'/%3E%3Cellipse cx='40' cy='26' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='40' cy='54' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='26' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='54' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.hero-tile-panel::after {
+  content: '';
+  position: absolute;
+  left: 42%; top: 0; bottom: 0;
+  width: 8%;
+  background: linear-gradient(90deg, var(--tile-blue) 0%, var(--white-wall) 100%);
+}
+
+/* Lime-wash right panel */
+.hero-right {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  left: 48%;
+  background: var(--white-wall);
+  background-image: url("images/first-page.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Content overlay */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 42fr 58fr;
+  width: 100%;
+  min-height: 100vh;
+  align-items: center;
+}
+
+.hero-left-text {
+  padding: 80px 48px 80px 8%;
+  color: var(--off-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.hero-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--tile-pale);
+  margin-bottom: 28px;
+  opacity: 0.8;
+}
+
+.hero-main-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.hero-subtitle-pt {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 2vw, 22px);
+  color: var(--tile-pale);
+  margin-bottom: 36px;
+  letter-spacing: 1px;
+}
+
+.hero-divider-tile {
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  margin-bottom: 28px;
+}
+
+.hero-desc {
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 1.9;
+  color: rgba(168,200,224,0.85);
+  max-width: 340px;
+  font-weight: 300;
+}
+
+.hero-year-badge {
+  margin-top: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+.hero-year-badge::before,
+.hero-year-badge::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.hero-right-content {
+  padding: 80px 8% 80px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+/* Tile accent strip on right */
+.hero-tile-accent {
+  width: 4px;
+  height: 120px;
+  background: var(--tile-cobalt);
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Big decorative "M" */
+.hero-deco-letter {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(100px, 20vw, 220px);
+  font-weight: 700;
+  color: rgba(26,58,92,0.06);
+  position: absolute;
+  right: 3%;
+  bottom: -2%;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scroll-cue span {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--tile-pale);
+  opacity: 0.6;
+}
+
+.scroll-arrow {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--tile-pale), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(0.7); opacity: 1; }
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--tile-blue);
+  border-bottom: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+}
+
+.nav-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #fff;
+  padding: 18px 0;
+  text-decoration: none;
+}
+
+.nav-brand span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0;
+}
+
+.nav-links a {
+  display: block;
+  padding: 18px 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--tile-pale);
+  text-decoration: none;
+  border-left: 1px solid rgba(74,144,196,0.2);
+  transition: all 0.25s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+
+.nav-links a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ─── SECTION WRAPPER ─── */
+.section-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 6%;
+}
+
+/* Tile-band section header */
+.section-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0;
+  margin-bottom: 64px;
+  align-items: stretch;
+}
+
+.section-num-block {
+  background: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%231a3a5c'/%3E%3Crect x='1' y='1' width='38' height='38' fill='none' stroke='%234a90c4' stroke-width='0.6' opacity='0.4'/%3E%3Ccircle cx='20' cy='20' r='6' fill='none' stroke='%234a90c4' stroke-width='0.6' opacity='0.35'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%234a90c4' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-num-block span {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 600;
+}
+
+.section-title-block {
+  border-top: 1px solid var(--tile-pale);
+  border-bottom: 1px solid var(--tile-pale);
+  padding: 20px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-title-block h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--tile-blue);
+}
+
+.section-title-block p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--tile-mid);
+  margin-top: 4px;
+}
+
+/* ─── STREETS GRID ─── */
+.streets-grid{
+  display: grid;
+  grid-template-columns: 1fr;  
+  gap: 0;
+  border: 1px solid var(--tile-pale);
+}
+
+@media (max-width: 768px) {
+  .streets-grid { grid-template-columns: 1fr; }
+  .street-featured { grid-row: auto !important; }
+}
+
+.street-featured {
+  border-right: 1px solid var(--tile-pale);
+  display: flex;
+  flex-direction: column;
+}
+
+.street-card {
+  border-bottom: 1px solid var(--tile-pale);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s;
+}
+
+.street-card:last-child { border-bottom: none; }
+
+.card-tile-top {
+  height: 8px;
+  background-color: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Crect width='20' height='8' fill='%231a3a5c'/%3E%3Crect x='0' y='0' width='20' height='8' fill='none' stroke='%234a90c4' stroke-width='0.4' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 20px 8px;
+  flex-shrink: 0;
+}
+
+.street-featured .card-tile-top { height: 10px; background-size: 20px 10px; }
+
+/* Placeholder image block */
+.card-img-block {
+  background: var(--off-white);
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.street-featured .card-img-block { height: 260px; }
+
+.card-img-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg,
+      transparent 0, transparent 8px,
+      rgba(26,58,92,0.04) 8px, rgba(26,58,92,0.04) 9px
+    );
+}
+
+.card-img-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--tile-mid);
+  opacity: 0.6;
+  z-index: 1;
+}
+
+.card-body {
+  padding: 28px 30px 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  transition: background 0.3s;
+}
+
+.street-card:hover .card-body,
+.street-featured:hover .card-body { background: var(--white-wall); }
+
+.card-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--pt-green);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-tag::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--lime-wash);
+}
+
+.card-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 600;
+  color: var(--tile-blue);
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.card-text {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #3a3a4a;
+  flex: 1;
+  font-weight: 300;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lime-wash);
+}
+
+.card-meta {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--tile-pale);
+}
+
+.card-link {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--tile-cobalt);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s, color 0.2s;
+}
+
+.card-link:hover { gap: 10px; color: var(--pt-green); }
+
+/* ─── QUOTE BAND ─── */
+.quote-band {
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-band-tile {
+  position: absolute;
+  inset: 0;
+  background-color: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231a3a5c'/%3E%3Crect x='2' y='2' width='76' height='76' fill='none' stroke='%234a90c4' stroke-width='1.2' opacity='0.5'/%3E%3Crect x='5' y='5' width='70' height='70' fill='none' stroke='%234a90c4' stroke-width='0.6' opacity='0.35'/%3E%3Cline x1='40' y1='2' x2='40' y2='78' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Cline x1='2' y1='40' x2='78' y2='40' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%234a90c4' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%234a90c4' opacity='0.5'/%3E%3Cellipse cx='40' cy='26' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='40' cy='54' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='26' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='54' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  opacity: 0.9;
+}
+
+.quote-band-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 90px 6%;
+  text-align: center;
+}
+
+.quote-ornament {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 80px;
+  color: var(--gold);
+  line-height: 0.5;
+  margin-bottom: 32px;
+  opacity: 0.5;
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 30px);
+  color: var(--off-white);
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+}
+
+.quote-cite {
+  display: block;
+  margin-top: 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+/* ─── FOOD SECTION ─── */
+#food-section {
+  background: var(--white-wall);
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--tile-pale);
+}
+
+@media (max-width: 640px) {
+  .food-grid { grid-template-columns: 1fr; }
+}
+
+.food-item {
+  padding: 48px 44px;
+  border-bottom: 1px solid var(--tile-pale);
+  border-right: 1px solid var(--tile-pale);
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  transition: background 0.35s;
+}
+
+.food-item:nth-child(2n) { border-right: none; }
+.food-item:nth-child(3), .food-item:nth-child(4) { border-bottom: none; }
+.food-item:hover { background: var(--white-wall); }
+
+/* Corner tile accent */
+.food-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 48px; height: 48px;
+  background-color: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%231a3a5c'/%3E%3Crect x='1' y='1' width='46' height='46' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.5'/%3E%3Ccircle cx='24' cy='24' r='8' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%234a90c4' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  opacity: 0.7;
+}
+
+/* big background number */
+.food-item::after {
+  content: attr(data-n);
+  position: absolute;
+  bottom: -16px; right: 16px;
+  font-family: 'Cinzel', serif;
+  font-size: 90px;
+  font-weight: 700;
+  color: rgba(26,58,92,0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.food-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(90%) contrast(95%);
+  transition: filter 0.3s;
+}
+
+.food-item:hover .food-img {
+  filter: saturate(105%) contrast(100%);
+}
+
+.food-body { padding-left: 28px; position: relative; z-index: 1; }
+
+.food-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 600;
+  color: var(--tile-blue);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.food-pt-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--tile-mid);
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.food-desc {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #3a3a4a;
+  font-weight: 300;
+}
+
+.food-tag {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  padding: 4px 10px;
+  border: 1px solid var(--tile-pale);
+  color: var(--tile-mid);
+}
+
+/* ─── ABOUT ─── */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 680px) {
+  .about-layout { grid-template-columns: 1fr; }
+}
+
+.about-tile-panel {
+  aspect-ratio: 3/4;
+  background-color: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231a3a5c'/%3E%3Crect x='2' y='2' width='76' height='76' fill='none' stroke='%234a90c4' stroke-width='1.2' opacity='0.5'/%3E%3Crect x='5' y='5' width='70' height='70' fill='none' stroke='%234a90c4' stroke-width='0.6' opacity='0.35'/%3E%3Cline x1='40' y1='2' x2='40' y2='78' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Cline x1='2' y1='40' x2='78' y2='40' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%234a90c4' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%234a90c4' opacity='0.5'/%3E%3Cellipse cx='40' cy='26' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='40' cy='54' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='26' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='54' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  position: relative;
+  border: 4px solid var(--tile-cobalt);
+  box-shadow: 8px 8px 0 var(--tile-pale);
+}
+
+.about-tile-panel-label {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+}
+
+.about-text h3 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--tile-blue);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.about-text p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: #3a3a4a;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.about-facts {
+  display: flex;
+  gap: 32px;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--lime-wash);
+  flex-wrap: wrap;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fact-num {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tile-cobalt);
+  line-height: 1;
+}
+
+.fact-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--tile-mid);
+  text-transform: uppercase;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background-color: var(--tile-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%231a3a5c'/%3E%3Crect x='2' y='2' width='76' height='76' fill='none' stroke='%234a90c4' stroke-width='1.2' opacity='0.5'/%3E%3Crect x='5' y='5' width='70' height='70' fill='none' stroke='%234a90c4' stroke-width='0.6' opacity='0.35'/%3E%3Cline x1='40' y1='2' x2='40' y2='78' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Cline x1='2' y1='40' x2='78' y2='40' stroke='%234a90c4' stroke-width='0.6' opacity='0.3'/%3E%3Ccircle cx='40' cy='40' r='12' fill='none' stroke='%234a90c4' stroke-width='1' opacity='0.5'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%234a90c4' opacity='0.5'/%3E%3Cellipse cx='40' cy='26' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='40' cy='54' rx='4' ry='7' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='26' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3Cellipse cx='54' cy='40' rx='7' ry='4' fill='none' stroke='%234a90c4' stroke-width='0.8' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  border-top: 4px solid var(--gold);
+  padding: 64px 6% 40px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .footer-inner { grid-template-columns: 1fr; }
+}
+
+.footer-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer-brand span { color: var(--gold); }
+
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--tile-pale);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.footer-copy {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(168,200,224,0.4);
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(74,144,196,0.2);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.footer-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--tile-pale);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal.in { opacity: 1; transform: none; }
+
+/* hero entry */
+.hero-left-text > * {
+  opacity: 0;
+  animation: heroFadeUp 0.8s ease forwards;
+}
+
+.hero-left-text > *:nth-child(1) { animation-delay: 0.2s; }
+.hero-left-text > *:nth-child(2) { animation-delay: 0.4s; }
+.hero-left-text > *:nth-child(3) { animation-delay: 0.55s; }
+.hero-left-text > *:nth-child(4) { animation-delay: 0.65s; }
+.hero-left-text > *:nth-child(5) { animation-delay: 0.75s; }
+.hero-left-text > *:nth-child(6) { animation-delay: 0.85s; }
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Gold line separator */
+.gold-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(181,137,42,0.1));
+  margin: 0 0 64px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<header class="hero">
+  <div class="hero-tile-panel"></div>
+  <div class="hero-right"></div>
+
+  <div class="hero-content">
+    <!-- Left: tile panel + text -->
+    <div class="hero-left-text">
+      <div class="hero-label">Est. 1557 · UNESCO World Heritage</div>
+      <h1 class="hero-main-title">Memories<br>of Macau</h1>
+      <p class="hero-subtitle-pt">Memórias de Macau</p>
+      <div class="hero-divider-tile"></div>
+      <p class="hero-desc">
+        A small archive of old streets, crumbling walls, and the flavours that define this extraordinary city where East met West for over four centuries.
+      </p>
+      <div class="hero-year-badge">1557 · 2026</div>
+    </div>
+
+    <!-- Right: decorative content -->
+    <div class="hero-right-content">
+      <div class="hero-deco-letter">M</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <a class="nav-brand" href="#"><span>✦</span> Memories of Macau</a>
+  <div class="nav-links">
+    <a href="#streets">Streets</a>
+    <a href="#food">Food</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ STREETS ═══════════════ -->
+<div id="streets">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num-block"><span>01</span></div>
+      <div class="section-title-block">
+        <h2>Old Streets & Architecture</h2>
+        <p>Ruas & Arquitectura Antiga</p>
+      </div>
+    </div>
+    <div class="gold-rule"></div>
+
+    <div class="streets-grid reveal">
+      <!-- Featured -->
+      <div class="street-featured">
+        <div class="card-tile-top"></div>
+        <div class="card-img-block">
+          <img src="images/senado-square.jpg" alt="Senado Square" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Featured</div>
+          <h3 class="card-title">Senado Square</h3>
+          <p class="card-text">
+            The undisputed heart of historic Macau. Its iconic wave-patterned cobblestones — hand-laid by Portuguese craftsmen — ripple across the plaza in black and white, surrounded by pastel-painted neoclassical facades. Every festival, every procession, every quiet Sunday morning has played out on these stones for centuries.
+          </p>
+          <div class="card-footer">
+  <span class="card-meta">Largo do Senado · 18th C.</span>
+</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="street-card">
+        <div class="card-tile-top"></div>
+        <div class="card-img-block">
+          <img src="images/ruins-of-st.paul's.jpg" alt="Ruins of St. Paul's" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Heritage</div>
+          <h3 class="card-title">Ruins of St. Paul's</h3>
+          <p class="card-text">Only its carved stone façade survived the fire of 1835, yet it became Macau's most enduring symbol — a fusion of European baroque and East Asian iconography carved in granite.</p>
+          <div class="card-footer">
+  <span class="card-meta">UNESCO · 1583</span>
+</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="street-card">
+        <div class="card-tile-top"></div>
+        <div class="card-img-block">
+          <img src="images/lou-kau-mansion.jpg" alt="Lou Kau Mansion" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Architecture</div>
+          <h3 class="card-title">Lou Kau Mansion</h3>
+          <p class="card-text">A grand 19th-century Cantonese merchant's residence, its interior courtyard a quiet counterpoint to the bustling lanes outside — blue window shutters, carved stone lintels, time itself suspended.</p>
+          <div class="card-footer">
+            <span class="card-meta">Travessa da Sé · c.1889</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ QUOTE BAND ═══════════════ -->
+<div class="quote-band">
+  <div class="quote-band-tile"></div>
+  <div class="quote-band-inner reveal">
+    <div class="quote-ornament">"</div>
+    <p class="quote-text">
+      Macau is a city between two worlds — a place where the Atlantic wind once carried spice and faith to the shores of the Pearl River Delta, and where those tides left behind something wholly, beautifully its own.
+    </p>
+    <cite class="quote-cite">Memories of Macau · Archive Project</cite>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOD ═══════════════ -->
+<div id="food">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num-block"><span>02</span></div>
+      <div class="section-title-block">
+        <h2>Flavours of Macau</h2>
+        <p>Gastronomia de Macau</p>
+      </div>
+    </div>
+    <div class="gold-rule"></div>
+
+    <div class="food-grid reveal">
+      <div class="food-item" data-n="01">
+        <img src="images/portuguese-egg-tart.jpg" alt="Portuguese Egg Tart" class="food-img">
+        <div class="food-body">
+          <div class="food-name">Portuguese Egg Tart</div>
+          <div class="food-pt-name">Pastel de Nata</div>
+          <p class="food-desc">Flaky, caramelised, and warm from the oven — the egg tart is Macau's most beloved street food. Margaret's Café and Andrew's Bakery have been perfecting this recipe for decades, drawing queues that snake around the block every morning.</p>
+          <span class="food-tag">Street Food</span>
+        </div>
+      </div>
+
+      <div class="food-item" data-n="02">
+        <img src="images/african-chicken.jpg" alt="African Chicken" class="food-img">
+        <div class="food-body">
+          <div class="food-name">African Chicken</div>
+          <div class="food-pt-name">Galinha à Africana</div>
+          <p class="food-desc">Portuguese sailors brought chillies, coconut, and peanuts from their African colonies to Macau's kitchens. The result is this slow-roasted, deeply spiced dish — the soul of Macanese Creole cuisine, and unlike anything else in the world.</p>
+          <span class="food-tag">Macanese Creole</span>
+        </div>
+      </div>
+
+      <div class="food-item" data-n="03">
+        <img src="images/pork-chop-bun.jpg" alt="Pork Chop Bun" class="food-img">
+        <div class="food-body">
+          <div class="food-name">Pork Chop Bun</div>
+          <div class="food-pt-name">Bolo de Carne de Porco</div>
+          <p class="food-desc">A crusty Portuguese-style roll, split and stuffed with a bone-in fried pork chop. Nothing more. Nothing less. At Café Tai Lei Loi Kei in Taipa Village, people have been lining up for this simple masterpiece since 1968.</p>
+          <span class="food-tag">Local Classic</span>
+        </div>
+      </div>
+
+      <div class="food-item" data-n="04">
+        <img src="images/serradura-pudding.jpg" alt="Serradura Pudding" class="food-img">
+        <div class="food-body">
+          <div class="food-name">Serradura Pudding</div>
+          <div class="food-pt-name">Pudim de Serradura</div>
+          <p class="food-desc">Its name means "sawdust" in Portuguese — the crushed Marie biscuit layers resembling just that. Alternated with clouds of whipped cream and sweetened condensed milk, this no-bake dessert is the lightest, most nostalgic ending to any Macanese meal.</p>
+          <span class="food-tag">Dessert</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div id="about">
+  <div class="section-wrap">
+    <div class="section-header reveal">
+      <div class="section-num-block"><span>03</span></div>
+      <div class="section-title-block">
+        <h2>About This Archive</h2>
+        <p>Sobre Este Projecto</p>
+      </div>
+    </div>
+    <div class="gold-rule"></div>
+
+    <div class="about-layout reveal">
+      <div class="about-tile-panel">
+        <div class="about-tile-panel-label">Azulejo · Macau</div>
+      </div>
+
+      <div class="about-text">
+        <h3>A City Like No Other</h3>
+        <p>
+          Macau is extraordinary precisely because it resists easy description. For over 460 years, Portuguese and Chinese cultures did not merely coexist here — they merged, argued, borrowed from each other, and slowly created something entirely new.
+        </p>
+        <p>
+          This archive is an attempt to capture what makes Macau worth remembering: its worn cobblestones and peeling pastel walls, the smell of egg tarts at 8am, the sound of mahjong tiles clicking through a shuttered window on a Sunday afternoon. These are not postcards. They are fragments of a living city.
+        </p>
+        <p>
+          We are interested in the ordinary, the overlooked, and the quietly disappearing. If you have a memory of Macau worth sharing, this archive is yours as much as ours.
+        </p>
+
+        <div class="about-facts">
+          <div class="fact">
+            <div class="fact-num">1557</div>
+            <div class="fact-label">Founded</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">30 km²</div>
+            <div class="fact-label">Total Area</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">22</div>
+            <div class="fact-label">UNESCO Sites</div>
+          </div>
+          <div class="fact">
+            <div class="fact-num">2 langs</div>
+            <div class="fact-label">Portuguese & Chinese</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Memories of <span>Macau</span></div>
+      <div class="footer-tagline">Memórias de Macau · An Archive of Streets & Flavours</div>
+      <div class="footer-copy">A personal archive project · Not affiliated with the Macau government or MGTO</div>
+    </div>
+    <div class="footer-links">
+      <a href="#streets">Streets</a>
+      <a href="#food">Food</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
